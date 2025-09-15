@@ -5,8 +5,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatNumber(num: number): string {
-  return new Intl.NumberFormat('ko-KR').format(num)
+export function formatNumber(num: number | string): string {
+  const numValue = typeof num === 'string' ? parseFloat(num) : num
+  return new Intl.NumberFormat('ko-KR').format(numValue)
 }
 
 export function formatCurrency(amount: number): string {
