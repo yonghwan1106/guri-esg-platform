@@ -190,19 +190,19 @@ export default function ChatPage() {
           </motion.div>
 
           {/* 채팅 인터페이스 */}
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
             {/* 빠른 액션 */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-1"
+              className="xl:col-span-1 order-2 xl:order-1"
             >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">빠른 질문</CardTitle>
-                  <CardDescription>자주 묻는 질문들을 선택해보세요</CardDescription>
+              <Card className="h-fit">
+                <CardHeader className="pb-4">
+                  <CardTitle className="text-base">빠른 질문</CardTitle>
+                  <CardDescription className="text-sm">자주 묻는 질문을 클릭하세요</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
+                <CardContent className="space-y-2">
                   {quickActions.map((action) => {
                     const Icon = action.icon
                     return (
@@ -210,13 +210,12 @@ export default function ChatPage() {
                         key={action.id}
                         variant="outline"
                         onClick={() => handleQuickAction(action)}
-                        className={`w-full justify-start h-auto p-3 ${action.color} border-2`}
+                        className={`w-full justify-start h-auto p-2.5 ${action.color} border hover:scale-105 transition-transform`}
                       >
-                        <div className="flex items-start gap-3 min-w-0 w-full">
-                          <Icon className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                        <div className="flex items-center gap-2.5 min-w-0 w-full">
+                          <Icon className="w-4 h-4 flex-shrink-0" />
                           <div className="text-left min-w-0 flex-1">
-                            <div className="font-medium text-sm truncate">{action.title}</div>
-                            <div className="text-xs opacity-80 mt-1 leading-tight break-words">{action.question}</div>
+                            <div className="font-medium text-xs truncate">{action.title}</div>
                           </div>
                         </div>
                       </Button>
@@ -230,10 +229,10 @@ export default function ChatPage() {
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-3"
+              className="xl:col-span-4 order-1 xl:order-2"
             >
-              <Card className="h-[600px] flex flex-col">
-                <CardHeader className="flex-shrink-0 border-b">
+              <Card className="h-[650px] flex flex-col shadow-xl">
+                <CardHeader className="flex-shrink-0 border-b bg-gradient-to-r from-blue-50 to-emerald-50">
                   <CardTitle className="flex items-center gap-2">
                     <Bot className="w-6 h-6 text-blue-500" />
                     Claude AI Assistant
@@ -243,30 +242,30 @@ export default function ChatPage() {
 
                 {/* 메시지 영역 */}
                 <CardContent className="flex-1 overflow-y-auto p-0">
-                  <div className="space-y-4 p-6">
+                  <div className="space-y-3 p-4">
                     {messages.map((message) => (
                       <motion.div
                         key={message.id}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className={`flex gap-3 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                        className={`flex gap-2.5 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                       >
                         {message.sender === 'bot' && (
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <Bot className="w-5 h-5 text-blue-600" />
+                          <div className="w-7 h-7 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <Bot className="w-4 h-4 text-blue-600" />
                           </div>
                         )}
 
-                        <div className={`max-w-[70%] rounded-2xl px-4 py-3 ${
+                        <div className={`max-w-[75%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                           message.sender === 'user'
-                            ? 'bg-emerald-500 text-white'
-                            : 'bg-gray-100 text-gray-800'
+                            ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white'
+                            : 'bg-white border border-gray-200 text-gray-800'
                         }`}>
                           <div className="text-sm leading-relaxed whitespace-pre-line">
                             {formatMessage(message.content)}
                           </div>
-                          <div className={`text-xs mt-2 ${
-                            message.sender === 'user' ? 'text-emerald-100' : 'text-gray-500'
+                          <div className={`text-xs mt-1.5 ${
+                            message.sender === 'user' ? 'text-emerald-100' : 'text-gray-400'
                           }`}>
                             {message.timestamp.toLocaleTimeString('ko-KR', {
                               hour: '2-digit',
@@ -276,8 +275,8 @@ export default function ChatPage() {
                         </div>
 
                         {message.sender === 'user' && (
-                          <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <User className="w-5 h-5 text-emerald-600" />
+                          <div className="w-7 h-7 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <User className="w-4 h-4 text-emerald-600" />
                           </div>
                         )}
                       </motion.div>
@@ -286,18 +285,18 @@ export default function ChatPage() {
                     {/* 타이핑 인디케이터 */}
                     {isTyping && (
                       <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex gap-3 justify-start"
+                        className="flex gap-2.5 justify-start"
                       >
-                        <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                          <Bot className="w-5 h-5 text-blue-600" />
+                        <div className="w-7 h-7 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mt-1">
+                          <Bot className="w-4 h-4 text-blue-600" />
                         </div>
-                        <div className="bg-gray-100 rounded-2xl px-4 py-3">
+                        <div className="bg-white border border-gray-200 rounded-2xl px-3.5 py-2.5 shadow-sm">
                           <div className="flex space-x-1">
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                           </div>
                         </div>
                       </motion.div>
@@ -306,29 +305,31 @@ export default function ChatPage() {
                 </CardContent>
 
                 {/* 입력 영역 */}
-                <div className="flex-shrink-0 border-t p-4">
-                  <div className="flex gap-2">
+                <div className="flex-shrink-0 border-t bg-gray-50/50 p-4">
+                  <div className="flex gap-3">
                     <input
                       type="text"
                       value={inputMessage}
                       onChange={(e) => setInputMessage(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && sendMessage(inputMessage)}
-                      placeholder="궁금한 것을 물어보세요..."
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                      onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage(inputMessage)}
+                      placeholder="궁금한 것을 물어보세요... (Enter로 전송)"
+                      className="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-sm"
                       disabled={isTyping}
                     />
                     <Button
                       onClick={() => sendMessage(inputMessage)}
                       disabled={!inputMessage.trim() || isTyping}
-                      size="icon"
-                      className="rounded-full"
+                      size="lg"
+                      className="rounded-2xl px-6 shadow-md hover:shadow-lg transition-all"
                       variant="emerald"
                     >
-                      <Send className="w-4 h-4" />
+                      <Send className="w-5 h-5" />
+                      <span className="ml-2 hidden sm:inline">전송</span>
                     </Button>
                   </div>
 
-                  <div className="text-xs text-gray-500 mt-2 text-center">
+                  <div className="text-xs text-gray-500 mt-3 text-center flex items-center justify-center gap-1">
+                    <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                     Claude Sonnet 4.0 • 실시간 응답 • 한국어 지원
                   </div>
                 </div>

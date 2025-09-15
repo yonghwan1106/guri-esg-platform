@@ -26,13 +26,15 @@ export default function HomePage() {
             <Link href="/chat" className="hover:text-emerald-500 transition-colors">AI 상담</Link>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-emerald-500 text-white px-6 py-2 rounded-full hover:bg-emerald-600 transition-colors"
-          >
-            체험하기
-          </motion.button>
+          <Link href="/platform">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-emerald-500 text-white px-6 py-2 rounded-full hover:bg-emerald-600 transition-colors"
+            >
+              체험하기
+            </motion.button>
+          </Link>
         </nav>
       </header>
 
